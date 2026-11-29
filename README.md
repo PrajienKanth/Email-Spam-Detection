@@ -1,0 +1,94 @@
+# Email Spam Detection using Machine Learning
+
+A machine learning project that detects whether an email/message is **Spam** or **Not Spam (Ham)** using Natural Language Processing (NLP).
+
+The text is converted to numbers with **TF-IDF**, and a **Multinomial Naive Bayes** classifier is trained on it.
+
+## Dataset
+
+- **File:** `data/spam.csv` (SMS Spam Collection, a standard labeled spam/ham text dataset)
+- **Size:** 5,572 messages (4,825 ham, 747 spam)
+- **Columns:** `v1` = label (`ham` / `spam`), `v2` = message text (3 extra empty columns are dropped)
+
+## Project Workflow
+
+1. Load and explore the dataset
+2. Clean the data and select the required columns
+3. Encode labels (ham = 0, spam = 1)
+4. Stratified train/test split (80% / 20%)
+5. TF-IDF vectorization (English stop words, 5,000 features)
+6. Train the Multinomial Naive Bayes model
+7. Evaluate the model
+8. Error analysis
+9. Save the trained model and vectorizer
+
+## Results
+
+Evaluated on a 20% test set (1,115 messages):
+
+| Class | Precision | Recall | F1-score |
+|-------|-----------|--------|----------|
+| Ham   | 0.97 | 1.00 | 0.98 |
+| Spam  | 0.99 | 0.80 | 0.88 |
+
+- **Accuracy:** 97.22%
+- **Confusion matrix:** `[[965, 1], [30, 119]]`
+- The model almost never flags a normal message as spam (1 false alarm), but it misses about 20% of spam messages.
+
+## Project Structure
+
+```text
+├── notebooks/
+│   └── Email_Spam_Detection.ipynb   # full workflow: EDA, training, evaluation
+├── data/
+│   └── spam.csv                     # dataset
+└── models/
+    ├── spam_model.pkl               # trained Naive Bayes model
+    └── tfidf_vectorizer.pkl         # fitted TF-IDF vectorizer
+```
+
+## Technologies Used
+
+Python, Pandas, Scikit-learn, Matplotlib, Seaborn, Joblib
+
+## How to Run
+
+1. Install the libraries:
+
+   ```bash
+   pip install pandas scikit-learn matplotlib seaborn joblib jupyter
+   ```
+
+2. Open the notebook from the project folder and run all cells:
+
+   ```bash
+   jupyter notebook notebooks/Email_Spam_Detection.ipynb
+   ```
+
+   Keep the folder layout as it is, because the notebook reads `../data/spam.csv`.
+
+## Using the Saved Model
+
+```python
+import joblib
+
+model = joblib.load("models/spam_model.pkl")
+tfidf = joblib.load("models/tfidf_vectorizer.pkl")
+
+message = "WINNER!! You have won a prize. Call now to claim your reward!"
+prediction = model.predict(tfidf.transform([message]))[0]
+print("Spam" if prediction == 1 else "Not Spam")
+```
+
+The `.pkl` files depend on the scikit-learn version used to create them. If loading fails, re-run the notebook to regenerate them.
+
+## Future Improvements
+
+- Improve spam recall (class weights, threshold tuning)
+- Compare more models (Logistic Regression, SVM, Random Forest)
+- Deploy as a web application
+
+## Author
+
+Prajienkanth
+Machine Learning | Python | Data Science
