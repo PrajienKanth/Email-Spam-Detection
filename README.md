@@ -1,16 +1,40 @@
-# Email Spam Detection using Machine Learning
+<div align="center">
 
-A machine learning project that detects whether an email/message is **Spam** or **Not Spam (Ham)** using Natural Language Processing (NLP).
+# 📧 Email Spam Detection
 
-The text is converted to numbers with **TF-IDF**, and a **Multinomial Naive Bayes** classifier is trained on it.
+**Classifying messages as Spam or Ham with Machine Learning and NLP**
 
-## Dataset
+![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![scikit-learn](https://img.shields.io/badge/scikit--learn-F7931E?style=for-the-badge&logo=scikitlearn&logoColor=white)
+![Pandas](https://img.shields.io/badge/Pandas-150458?style=for-the-badge&logo=pandas&logoColor=white)
+![Jupyter](https://img.shields.io/badge/Jupyter-F37626?style=for-the-badge&logo=jupyter&logoColor=white)
+
+| 🎯 Accuracy | ✅ Spam Precision | 🔎 Spam Recall | ⚖️ Spam F1 |
+|:---:|:---:|:---:|:---:|
+| **97.22%** | **0.99** | **0.80** | **0.88** |
+
+[Overview](#-overview) • [Dataset](#-dataset) • [Workflow](#-workflow) • [Results](#-results) • [How to Run](#-how-to-run) • [Usage](#-using-the-saved-model)
+
+</div>
+
+---
+
+## 📖 Overview
+
+This project detects whether a message is **Spam** or **Not Spam (Ham)** using Natural Language Processing. Text is converted to numbers with **TF-IDF**, and a **Multinomial Naive Bayes** classifier is trained on it.
+
+## 🗂 Dataset
 
 - **File:** `data/spam.csv` (SMS Spam Collection, a standard labeled spam/ham text dataset)
 - **Size:** 5,572 messages (4,825 ham, 747 spam)
 - **Columns:** `v1` = label (`ham` / `spam`), `v2` = message text (3 extra empty columns are dropped)
 
-## Project Workflow
+## 🔄 Workflow
+
+```mermaid
+flowchart LR
+    A[Load & explore] --> B[Clean & encode] --> C[80/20 split] --> D[TF-IDF] --> E[Naive Bayes] --> F[Evaluate] --> G[Save model]
+```
 
 1. Load and explore the dataset
 2. Clean the data and select the required columns
@@ -22,20 +46,25 @@ The text is converted to numbers with **TF-IDF**, and a **Multinomial Naive Baye
 8. Error analysis
 9. Save the trained model and vectorizer
 
-## Results
+## 📊 Results
 
 Evaluated on a 20% test set (1,115 messages):
 
 | Class | Precision | Recall | F1-score |
-|-------|-----------|--------|----------|
-| Ham   | 0.97 | 1.00 | 0.98 |
-| Spam  | 0.99 | 0.80 | 0.88 |
+|---|:---:|:---:|:---:|
+| Ham | 0.97 | 1.00 | 0.98 |
+| Spam | 0.99 | 0.80 | 0.88 |
 
-- **Accuracy:** 97.22%
-- **Confusion matrix:** `[[965, 1], [30, 119]]`
-- The model almost never flags a normal message as spam (1 false alarm), but it misses about 20% of spam messages.
+**Confusion matrix**
 
-## Project Structure
+| | Predicted Ham | Predicted Spam |
+|---|:---:|:---:|
+| **Actual Ham** | 965 ✅ | 1 ❌ |
+| **Actual Spam** | 30 ❌ | 119 ✅ |
+
+> The model almost never flags a normal message as spam (1 false alarm), but it misses about 20% of spam messages.
+
+## 📁 Project Structure
 
 ```text
 ├── notebooks/
@@ -47,11 +76,11 @@ Evaluated on a 20% test set (1,115 messages):
     └── tfidf_vectorizer.pkl         # fitted TF-IDF vectorizer
 ```
 
-## Technologies Used
+## 🛠 Technologies Used
 
 Python, Pandas, Scikit-learn, Matplotlib, Seaborn, Joblib
 
-## How to Run
+## 🚀 How to Run
 
 1. Install the libraries:
 
@@ -67,7 +96,7 @@ Python, Pandas, Scikit-learn, Matplotlib, Seaborn, Joblib
 
    Keep the folder layout as it is, because the notebook reads `../data/spam.csv`.
 
-## Using the Saved Model
+## 🤖 Using the Saved Model
 
 ```python
 import joblib
@@ -80,15 +109,16 @@ prediction = model.predict(tfidf.transform([message]))[0]
 print("Spam" if prediction == 1 else "Not Spam")
 ```
 
-The `.pkl` files depend on the scikit-learn version used to create them. If loading fails, re-run the notebook to regenerate them.
+> **Note:** The `.pkl` files depend on the scikit-learn version used to create them. If loading fails, re-run the notebook to regenerate them.
 
-## Future Improvements
+## 🗺 Future Improvements
 
-- Improve spam recall (class weights, threshold tuning)
-- Compare more models (Logistic Regression, SVM, Random Forest)
-- Deploy as a web application
+- [ ] Improve spam recall (class weights, threshold tuning)
+- [ ] Compare more models (Logistic Regression, SVM, Random Forest)
+- [ ] Deploy as a web application
 
-## Author
+## 👤 Author
 
-Prajienkanth
-Machine Learning | Python | Data Science
+**Prajienkanth B**<br>
+B.Tech Artificial Intelligence and Data Science<br>
+l
