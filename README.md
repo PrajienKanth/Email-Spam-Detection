@@ -121,4 +121,3 @@ print("Spam" if prediction == 1 else "Not Spam")
 
 **Prajienkanth B**<br>
 B.Tech Artificial Intelligence and Data Science<br>
-l
